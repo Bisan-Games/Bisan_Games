@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # cSpell:ignore afunix
-# 14.02 + 14.04 (rev 0.9)
+# 14.02 + 14.04 (rev 0.1)
 
 ./
 index.html
@@ -42,3 +42,4 @@ bin/patches/1402.bin
 
 NETWORK:
 *
+# 19/12/2026  14 : 32
