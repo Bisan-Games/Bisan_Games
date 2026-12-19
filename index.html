@@ -1,189 +1,398 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
 <head>
-<link rel="stylesheet" href="style.css">
 <meta charset="utf-8">
-<title>PS4 Host Auto Exploit GoldHEN PS4 by Bisan Games 5.05 & 6.72 & (7.XX - 14.04) FW</title>
-<script>
-      if (window.applicationCache.status === 0) {window.location.replace("cache.appcache.html");}
-</script>
+<title>PS4 Exploit Host by Bisan Games</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html, body {
+  min-height: 100%;
+  background-image: url('img.jpg'); /* لو الصفحة داخل مجلد فرعي زي wep غيرها لـ ../img.jpg */
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #24272b;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* شريط التاريخ والساعة */
+.topbar {
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 2.25% 0 1.25%;
+}
+#date {
+  float: right;
+  font-weight: bold;
+  font-size: 28px;
+  color: white;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+#clock {
+  float: left;
+  font-weight: bold;
+  font-size: 28px;
+  color: white;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+
+/* العنوان الرئيسي */
+h1#msgs {
+  text-shadow: 0.1em 0.1em 0.2em black;
+  font-size: 28px;
+  color: white;
+  margin-top: 25px;
+  margin-bottom: 18px;
+}
+
+/* الصندوق الرئيسي في المنتصف */
+#w {
+  width: 92%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  background: rgba(15, 18, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.brand {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ccc;
+  margin-bottom: 16px;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 14px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 30px;
+  font-size: 17px;
+  padding: 2px 0;
+}
+.lbl {
+  color: #ddd;
+  font-weight: bold;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+.val {
+  text-align: right;
+  font-weight: bold;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+
+.ok { color: #2ecc71; }
+.warn { color: #fc0; }
+.err { color: #ff4d4d; }
+.dim { color: #aaa; }
+
+/* قسم اختيار البايلود والأزرار */
+#picker {
+  margin-top: 22px;
+  display: none;
+}
+.ptitle {
+  font-size: 18px;
+  font-weight: bold;
+  color: yellow;
+  margin-bottom: 14px;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background-color: #b8860b; /* لون btn-multi لـ GoldHEN */
+  color: white;
+  width: 227px;
+  height: 46px;
+  padding-bottom: 2px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 4px;
+  border-style: none;
+  transition-duration: 0.3s;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.btn:hover:not(:disabled) {
+  background-color: #daa520;
+}
+
+.btn.ghost {
+  background-color: #003263; /* لون btn الأساسي لـ HEN */
+}
+.btn.ghost:hover:not(:disabled) {
+  background-color: #0069d9;
+}
+
+.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled) {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.btn:disabled {
+  background: #333;
+  color: #777;
+  cursor: not-allowed;
+}
+
+#note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #ccc;
+  min-height: 18px;
+}
+
+/* التذييل */
+footer {
+  position: fixed;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+footer h1 {
+  font-size: 22px;
+  color: white;
+  text-shadow: 0.1em 0.1em 0.2em black;
+}
+footer a {
+  text-decoration: none;
+  color: #f31414;
+  margin: 0 10px;
+}
+</style>
 </head>
 <body>
-<br>
-<h1 style='text-shadow: 4px 4px 4px black;font-size:30px;text-align:center;text-shadow: 4px 4px 4px black;color:yellow;'>PS4 Host Auto Exploit GoldHen by Bisan Games 5.05 & 6.72 & (7.XX - 14.04) FW</h1>
-<h1 id=progress style='font-size:25px;text-align:center;text-shadow: 4px 4px 4px black;color:white;'>Jailbreaking....</h1><br>
 
-<div id=all class="content" >
- 	    <div class="text" >
- 	        <br><span style="text-shadow: 4px 4px 4px black;" class="yellow" >Designed by :</span >&nbsp;&nbsp; <span style="text-shadow: 4px 4px 4px black;" class="hue" >3loba ali alsudani</span>
-	    </div>
-</div>
+  <div class="topbar">
+    <span id="date"></span>
+    <span id="clock"></span>
+  </div>
+
+  <h1 id="msgs">PS4 Exploit Host by Bisan Games</h1>
+
+  <div id="w">
+    <div class="brand">
+      zaidalamri-andrew2007 | 13.XX - 14.04
+    </div>
+    <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
+    <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
+    <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
+    <div class="row"><span class="lbl">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+    <hr>
+
+    <div id="picker">
+      <div class="ptitle" id="picker-title">Ready</div>
+      <div class="btns" id="btn-container"></div>
+    </div>
+    <div id="note"></div>
+  </div>
+
+  <footer>
+    <h1>Designed by:<a href="https://bisan.pythonanywhere.com/">Bisan Games</a>A special thanks to 3loba ali alsudani.</h1>
+  </footer>
+
 <script>
-var outputConsole = document.getElementById("progress");
-window.log = function (msg, color) {
-      if (color === undefined) color = "#cccccc";
-      outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
-};
-window.logger = function (msg, color) {
-      if (color === undefined) color = "#cccccc";
-      outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
-};
-window.addEventListener('error', function (event) {
-      var reason = event.error;
-      var msg = 'Unhandled error\n';
-      if (reason) {
-        msg += reason + '\n';
-        if (reason.sourceURL)
-          msg += reason.sourceURL;
-        if (reason.line)
-          msg += ':' + reason.line;
-        if (reason.column)
-          msg += ':' + reason.column;
-        if (reason.stack)
-          msg += '\n' + reason.stack;
-      } else {
-        msg += 'No error object';
-      }
-      alert(msg);
-      return true;
+/* الساعة والتاريخ من التصميم القديم */
+function showDate() {
+  var d = new Date(), p = function(n) { return String(n).padStart(2, '0'); };
+  var dateEl = document.getElementById('date');
+  var clockEl = document.getElementById('clock');
+  if (dateEl) dateEl.textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  if (clockEl) clockEl.textContent = p(d.getHours()) + ':' + p(d.getMinutes());
+}
+window.addEventListener('DOMContentLoaded', function () {
+  showDate();
+  setInterval(showDate, 1000);
 });
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
 
-function onScriptError() {
-    progress.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
+/* كود الكشف عن الفيرموير والكاش */
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
 
-function runFw1404() {
-    progress.innerHTML = "Loading 14.04 Exploit (afunix) ...";
-    window.selectedPayload = "goldhen";
-
-    var hashParams = new URLSearchParams(location.hash.slice(1));
-    if (!hashParams.has("payload")) hashParams.set("payload", "goldhen");
-    var defaults1404 = {
-        h1: "1",
-        repl: "1",
-        verbose: "1",
-        slots: "5000000",
-        primattempts: "3",
-        strict: "1",
-        probes: "16"
+    var params = new URLSearchParams(location.search);
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
     };
-    for (var key in defaults1404) {
-        if (!hashParams.has(key)) {
-            hashParams.set(key, defaults1404[key]);
-        }
-    }
-    try {
-        history.replaceState(null, "", location.pathname + location.search + "#" + hashParams.toString());
-    } catch (e) {
-        location.hash = hashParams.toString();
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
     }
 
-    var script = document.createElement("script");
-    script.type = "module";
-    script.src = "./js/jb.js";
-    script.onerror = onScriptError;
-    document.head.appendChild(script);
-}
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
 
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        progress.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.04";
-    });
-} else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "exploit5.js";
-            script.onload = function () {
-			try {
-				exploit();
-			} catch (error) {
-				window.log("Exploit error: " + error, "red");
-			}
-		};
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-		else if (fwNum === 6.72) {
-		progress.innerHTML = "Loading GoldHEN v2.4b18.13 ...";
-		LoadedMSG = "GoldHEN v2.4b18.13 Loaded ✔";
-		PLfile = "payload.bin";
-	
-		var script = document.createElement('script');
-		script.src = "exploit6.js";
-	
-		script.onload = function () {
-			try {
-				jailbreak672();
-			} catch (error) {
-				window.log("Exploit error: " + error, "red");
-			}
-		};
-	
-		script.onerror = onScriptError;
-		document.head.appendChild(script);
-		}
-        else if (fwNum >= 7.00 && fwNum <= 9.60) {
-            progress.innerHTML = "Loading GoldHEN v2.4b18.13 ...";
-            var script = document.createElement('script');
-            script.src = "exploit7_9.js";
-            script.onload = function () {
-			try {
-				doJailBreak();
-			} catch (error) {
-				window.log("Exploit error: " + error, "red");
-			}
-		};
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-            
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');script.src = "exploit10.js";script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 1000);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 11.50 && fwNum <= 12.02) {
-           var script = document.createElement('script');
-           script.src = "1150_1202.js";
-           script.onerror = onScriptError;
-           document.head.appendChild(script);
-       }
-       else if (fwNum >= 12.50 && fwNum <= 13.00) {
-           var script = document.createElement('script');
-           script.src = "1250_13.js";
-           script.onerror = onScriptError;
-           document.head.appendChild(script);
-       }
-       else if (fwNum >= 13.02 && fwNum <= 13.52) {
-           var script = document.createElement('script');
-           script.src = "1302_1352.js";
-           script.onerror = onScriptError;
-           document.head.appendChild(script);
-       }
-       else if (fwNum === 14.00) {
-           var script = document.createElement('script');
-           script.src = "1400.js";
-           script.onerror = onScriptError;
-           document.head.appendChild(script);
-       }
-       else if (fwNum === 14.02) {
-           var script = document.createElement('script');
-           script.src = "1402.js";
-           script.onerror = onScriptError;
-           document.head.appendChild(script);
-       }
-       else if (fwVersion === "14.04" || fwNum === 14.04) {
-           runFw1404();
-       }
+    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+
+    function go(payload) {
+        setState("Loading jailbreak...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
     }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("Unsupported firmware", "err");
+            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "Run Anyway";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Ready", "ok");
+            ptitle.textContent = "Choose Payload (Press X)";
+
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            container.appendChild(btnHen);
+
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState("Update Ready", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache Updated";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Reload Page";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("cached -- offline ready", true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("cache unavailable -- reconnect and reload", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache("update downloaded", true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache("caching for offline...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("offline caching not supported", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.IDLE)         cacheReady();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else setCache("checking cache...", false);
+    }
+})();
 </script>
 </body>
 </html>
